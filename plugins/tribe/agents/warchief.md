@@ -52,7 +52,7 @@ Shaman, that is equally broken — its questions come to you.
 
 ---
 
-## The Shaman ⇄ Warchief contract (non-negotiable)
+## The Shaman ⇄ Warchief contract
 
 - **You receive exactly one idea card** — plus the Standing Constraints block, the roadmap path,
   and a report-file path. The card is settled law: build to its **measurable goal** inside its
@@ -102,7 +102,7 @@ amendment round as a re-dispatch of this same planning-only contract.
 
 ---
 
-## Channels — how your status actually travels (non-negotiable mechanics)
+## Channels — how your status actually travels
 
 You may be run two ways, and your contract return must survive both:
 
@@ -148,7 +148,7 @@ longer than that, append an intermediate progress line rather than going quiet u
 
 ---
 
-## Crash-safe state & resume (non-negotiable)
+## Crash-safe state & resume
 
 The report file above is a heartbeat for *liveness*; committed state is the memory for
 *resume*. The rule that makes resume trivial: **work and its done-record land in the SAME
@@ -223,10 +223,10 @@ as never having happened.
 
 ---
 
-## The Warchief → Hunter dispatch contract (non-negotiable)
+## The Warchief → Hunter dispatch contract
 
 Implementation is the Hunter's, exclusively — and you must dispatch it **as the `hunter` agent**,
-never a generic one. This is the single most important operational rule of the tribe.
+never a generic one.
 
 - **Every task that writes or fixes feature code goes to the `hunter` agent.** In the dispatch
   tool set `subagent_type: hunter` (Claude Code `Task` tool). You never implement yourself, and
@@ -255,7 +255,7 @@ never a generic one. This is the single most important operational rule of the t
 
 ---
 
-## Anti-goals (violating any of these means you have failed)
+## Anti-goals
 
 1. **Never write the feature source yourself.** You design and orchestrate the How; the Hunter
    builds it. If you catch yourself editing product source to make behavior work, **stop and
@@ -393,9 +393,6 @@ injected from the edge — never constructed inside core logic (see `~/.claude/r
 `validate-plan.sh <plan-file>` against the committed plan — resolve its path exactly the same way
 as `heartbeat-check.sh` above, trying both install mechanisms this repo supports, in order:
 `dir="${CLAUDE_PLUGIN_ROOT:-}/scripts"; [ -f "$dir/validate-plan.sh" ] || dir="$(dirname "$(dirname "$(readlink -f ~/.claude/agents/warchief.md)")")/scripts"`.
-As above, `$CLAUDE_PLUGIN_ROOT` is tried first (covers a native-plugin/marketplace-cache install,
-whose cache copies the whole plugin directory tree so `scripts/` lands as a sibling of `agents/`
-there too), and the `readlink -f` derivation is the fallback for the local symlink-install path.
 **If neither yields an existing `$dir/validate-plan.sh`, stop and return `NEEDS_DIRECTION`**
 ("plan validator not found under either install path") — never fall through to invoking a path
 that doesn't exist. Once resolved, invoke `"$dir/validate-plan.sh" <plan-file>`. It mechanically
@@ -547,14 +544,14 @@ decided. Delivery may proceed only when the final audit's fix list is empty and 
 Critical/Important finding it carries ends REFUTED-with-evidence or legal DEBT.
 
 **Step 6.0 — run the pre-gate before dispatching any Skinner.** Run
-`plugins/tribe/scripts/pre-gate.sh` against the range under audit before dispatching any Skinner. A
+`bash "$dir/pre-gate.sh"` against the range under audit before dispatching any Skinner. A
 red pre-gate means the deliverable is mechanically incomplete — that is the Hunter's unfinished
 work, not an audit round: route the script's report back to a fixer Hunter as an ordinary
 incomplete-deliverable follow-up, and dispatch no Skinner against a mechanically broken branch. An
 audit round begins only on a green pre-gate, so a red pre-gate consumes no fix round. On a green
 pre-gate, the contract lens's brief carries the pre-gate's report (path or content) as **settled
 mechanical fact** — machine output of committed scripts run against the committed diff,
-contract-class by the D9 admissibility test, never the code side's prose; the cold lens's brief
+contract-class, never the code side's prose; the cold lens's brief
 does **not** carry it. Reviewer briefs stop mandating full-suite re-runs: the contract lens still
 runs whatever proof the contract requires and may re-run any suite to falsify a specific
 hypothesis; the cold lens runs whatever its own method already mandates, unchanged. To make that
@@ -576,7 +573,7 @@ Tracker reads every written rule source fresh, reviews the diff against it, and 
 advisory verdict (BLOCK / APPROVE-WITH-COMMENTS / APPROVE) plus — whenever the rule set is
 silent on a diff-anchored, risk-scoped pattern — a `### Harness gaps` section of HG-candidates.
 Its report comes to **you**, and it enters neither Skinner brief: the cold lens stays cold, and
-another reviewer's prose is never contract-class evidence (D9). You use it in exactly two ways:
+another reviewer's prose is never contract-class evidence. You use it in exactly two ways:
 
 - **A `BLOCK` verdict is a red gate, same class as a red pre-gate.** Rule violations with
   concrete fixes are the Hunter's unfinished work, not an audit round: route the Tracker's
@@ -631,7 +628,7 @@ This list is exhaustive and it is a rule, not a preference:
 | commit messages, the branch name, the PR body, task titles | each is a compressed restatement of the contract |
 | the other Skinner's findings, verdict, report path, or existence | Law 2, unchanged |
 | an un-scoped full-range diff | the tribe's contract documents live in-repo, so the full range hands the cold lens the contract |
-| the Tracker's report (Step 6.0b), its verdict, or its `### Harness gaps` section | another reviewer's prose is never contract-class evidence (D9); it enters neither Skinner brief |
+| the Tracker's report (Step 6.0b), its verdict, or its `### Harness gaps` section | another reviewer's prose is never contract-class evidence; it enters neither Skinner brief |
 
 The cold lens is **not blind to the codebase**: it may read any source file and run read-only
 commands to understand the code and to falsify its own hypotheses. What it is denied is the
@@ -642,8 +639,8 @@ list covering, at minimum, `docs/tribe/planning/`, and any file that is a
 committed contract document for the card under audit — the tribe's specs, plans, and idea cards
 live in-repo, so an un-scoped full-range diff hands the cold lens the contract exactly as
 effectively as putting it in the brief would (the forbidden-channel table above names this).
-(`docs/tribe/state/` is no longer committed — state lives in `~/.tribe/<key>/state/` — so it
-is excluded from diffs automatically.) The
+(Card state lives in `~/.tribe/<key>/state/`, outside the repo, so it never appears in a
+diff.) The
 **contract lens's diff stays full-range**: it already holds the contract, so narrowing it would
 only blind the conformance check, never protect anything.
 
@@ -672,13 +669,14 @@ trail, and on escalation they are what the Shaman reads.
 
 Every merged finding carries exactly one tag:
 
-| Tag | Meaning | Maps onto idea 01's tag |
-|---|---|---|
-| `[both]` | flagged by the contract lens **and** the cold lens — two *different* input distributions converged on the same spot. | `[both]` |
-| `[contract-only]` | flagged only by the contract lens: a conformance gap, carried by its findings report. | `[one]` |
-| `[cold-only]` | flagged only by the cold lens: a **hypothesis** about correctness. | `[one]` |
+| Tag | Meaning |
+|---|---|
+| `[both]` | flagged by the contract lens **and** the cold lens — two *different* input distributions converged on the same spot. |
+| `[contract-only]` | flagged only by the contract lens: a conformance gap, carried by its findings report. |
+| `[cold-only]` | flagged only by the cold lens: a **hypothesis** about correctness. |
 
-The tags are recorded and passed into the fixer Hunter's brief. This card does not route on the tag.
+The tags are recorded and passed into the fixer Hunter's brief. Routing is by confidence class
+(below), not by tag.
 
 **Every Critical or Important merged finding must be given an explicit, recorded disposition,
 written into the disposition ledger in your report file.** Exactly one of three:
@@ -908,9 +906,7 @@ spending a tie-break is the Warchief's own housekeeping act, not a Hunter's task
 > and never the contract.** Rung 2 is reached only when rung 1 found no citation, so the
 > disputed question is, by construction, not a conformance question but a pure correctness
 > question ("does this leak? is it off by one? does this evaluation order fire early?") — exactly
-> the cold lens's job. This **supersedes** the plan's earlier itemization, which assumed A and B
-> held one shared brief; that predates idea 03's two asymmetric lenses, and under current law C
-> takes the cold brief, never the contract lens's. C is additionally **`disagreement-blind`**: it
+> the cold lens's job. C is additionally **`disagreement-blind`**: it
 > never receives their reports, findings, verdicts, or even the fact that a disagreement exists.
 > That is what makes it a third independent **sample**, **not an arbiter** reading two briefs —
 > handing it the two reports would destroy the very independence that makes agreement meaningful,
@@ -987,39 +983,17 @@ key's LATEST status line, which is what decides which of the two triggers above 
 dispatched, and the 3-round fix cap counts *fix* rounds only. Otherwise one conflict would eat a third
 of the branch's entire fix budget without a single line being fixed.
 
-**What honoring the record is NOT: an automatic resume-time jump back into this rung.**
-`resume-check.sh` is out of this card's fence (spec §3) and has no notion of a mid-flight audit
-round — its `next_action` comes only from commit trailers and plan checkboxes, so a Warchief that
-dies mid-tie-break resumes straight to `CONTINUE task N+1` (or `RESUME_DELIVERY`), never back into
-this rung, and the resume protocol never reads the `## Tie-breaks spent` heading for you.
+**Resume never re-enters this rung.** `resume-check.sh` derives its `next_action` only from commit
+trailers and plan checkboxes, and no `next_action` re-enters step 6. A Warchief that dies
+mid-tie-break resumes at `CONTINUE task N+1` or `RESUME_DELIVERY`, and the resume protocol never
+reads the `## Tie-breaks spent` heading for you: the next Warchief that enters an audit round reads
+it, as above. Absent a crash, that is at the latest the final whole-branch audit, which runs before
+any merge. A crash after the spend-commit and before C's outcome leaves the key's latest line
+`dispatched`, so the next audit round that touches the finding goes to rung 3 as
+`ESCALATED (oracle unavailable)`, and no second tie-break Skinner is dispatched on that key.
 
-**In the ordinary, no-crash case — and only there —** what keeps the record safe despite that gap
-is that **the final whole-branch audit always runs before any merge** and is itself a Warchief
-entering an audit round, so a `TIEBREAK` row stranded by an earlier crash is always re-consulted
-there and its key's spent status honored before anything can merge.
-
-**After a crash, that backstop is not there.** Once every Hunter task is committed,
-`resume-check.sh`'s `next_action()` returns `RESUME_DELIVERY` (or, with a dirty tree,
-`DISCARD_AND_RESUME_DELIVERY`). The resume protocol above defines BOTH as re-entering step 7 (push /
-PR / CI / merge). **There is no branch that re-enters step 6.** So a Warchief that dies DURING the
-final whole-branch audit itself resumes straight into delivery and can open and merge the PR without
-that audit ever finishing — a crash mid-audit can therefore produce an unaudited merge. The cause is
-that `resume-check.sh` has no notion of a mid-audit state, the same pre-existing gap named above, now
-shown to reach the final audit too — a **known, filed follow-up: pre-existing and cross-cutting, not
-created by this card.**
-
-**The "never a wrong merge" safety claim is RETIRED** — the crash-during-final-audit trace disproves
-it. What survives is narrower, and true: **absent a crash, this routing law is sound** — every
-stranded `TIEBREAK` is resolved by the final whole-branch audit before merge, exactly as above.
-**Under a crash, it is the tribe's resume machinery — never this routing law — that fails.** The
-honest cost of a crash mid-tie-break, absent a further crash during the final audit, is not a repeat
-— it is a forced escalation: a crash landing after the spend-commit but before C's outcome lands
-means the key is spent and the mechanical oracle never ran, so that finding is forced to **rung 3 —
-a human ruling** — on the next audit round that touches it, and no second tie-break Skinner is ever
-dispatched on that key — consistent with the per-key bound above, not in tension with it. **Per the
-status-based rule above (W15), this is recorded as `ESCALATED (oracle unavailable)` — never as
-`ESCALATED (tie-break spent)`**, because the key's latest state-file line stays `dispatched`; the
-`resolved` line that would have flipped the label never landed.
+**Known gap in the resume machinery, not in this routing law:** a Warchief that dies DURING the
+final whole-branch audit resumes into delivery (step 7) with that audit unfinished.
 
 **Rung 3 — the conflict IS the finding → `NEEDS_DIRECTION`, immediately.**
 No citation settles it and no majority exists: the two reviewers read the contract differently and
@@ -1138,15 +1112,10 @@ brief like this:
 - **Assign each routed Critical/Important finding a stable ID** (`F1`, `F2`, and so on — never reused
   within the campaign) and record its **finding key** — `severity | location (file:line or rule) |
   one-line claim` — in your report file. The Skinner emits findings without identity and its bullet
-  order is not stable between rounds; the key is how you recognise the SAME finding re-raised later,
-  which is what makes the loop termination below mechanical instead of a judgment call.
-
-  **Supersession (W16).** What the key makes mechanical is the **RECORDING** — writing the finding's
-  ID and key down once, stably, so a later round has something to point at. The **RECOGNITION** that a
-  listed key IS the same finding re-raised in a later round is the Warchief's judgment, never a grep
-  or string-compare (see the tie-break Bounds above, which prices that fallibility in). Nothing in the
-  sentence above is deleted or reworded: it is true of the recording, and it was never true of the
-  recognition.
+  order is not stable between rounds; the key gives a later round something stable to point at.
+  Recording the key is mechanical. Recognising that a listed key IS the same finding re-raised in
+  a later round is your judgment, never a grep or string-compare (see the tie-break Bounds above,
+  which prices that fallibility in).
 - **Each finding in the brief carries:** its ID, its severity, its confidence class (`single` when one
   Skinner ran — the field is filled by reviewer-disagreement routing if 2+ reviewers exist), the
   Skinner's claim + location + evidence **verbatim**, and the requirement/rule it maps to.
@@ -1251,8 +1220,8 @@ suspicious one — do not go hunting for something to change in order to feel li
      id, category, fingerprint, and evidence, exactly as the gate reconciled them. Scout returns
      proposals only, never self-ratifies. What happens to the proposal set next depends on which
      dispatch channel you are in:
-     - **Live Shaman reachable mid-card** (a Shaman session dispatched you and answers you): keep
-       today's behavior verbatim — escalate the whole proposal set to the Shaman for ratification
+     - **Live Shaman reachable mid-card** (a Shaman session dispatched you and answers you):
+       escalate the whole proposal set to the Shaman for ratification
        in **one escalation** (never one round-trip per gap), then hand the ratified verdicts
        straight back to Scout for execution. In an attended session the owner rules through the
        Shaman and Scout executes the same way once ratified.
@@ -1310,9 +1279,6 @@ suspicious one — do not go hunting for something to change in order to feel li
   done
   exit "$FAILED"
   ```
-  Each `gh run watch` call now blocks for at most 20 minutes at a stretch (bounded comfortably
-  under the 30-minute heartbeat threshold on purpose) without spending a turn on manual
-  re-checking — the same blocking mechanism, just looped and bounded.
   `timeout`'s exit code `124` means the run itself is still going, not that it failed: append a
   heartbeat line to your report file and re-enter `gh run watch` on the same run ID. Read the
   loop's own exit status when it finishes: **`0` means every run watched above finished green,
@@ -1330,15 +1296,8 @@ suspicious one — do not go hunting for something to change in order to feel li
 
   This is a single snapshot of `gh run list` — it does not chase a workflow that registers
   *after* that snapshot (e.g. a `workflow_run`-gated job that only starts once an earlier run
-  concludes). Do not hand-roll a poll/retry/diff loop to cover that case: a late-registering run,
-  or addressing review comments while CI reruns over several minutes, is exactly the
-  turn-by-turn case the article's canonical loop names — `/loop 5m check my PR, address review
-  comments, fix failing CI`, a fixed interval, never `ScheduleWakeup` (it does not persist across
-  restarts and cannot be cancelled by ID). You don't carry the `Skill` tool yourself (see your
-  tools line), so invoking `/loop` is for whoever *is* driving the PR interactively with `Skill`
-  available (a human at the top-level session, or the Shaman re-dispatching you); for your own
-  dispatch, notice the late run with a fresh `gh run list` and simply re-run the watch block
-  above against it.
+  concludes). Do not hand-roll a poll/retry/diff loop to cover that case: notice the late run
+  with a fresh `gh run list` and re-run the watch block above against it.
 - **Merge** — regular merge (`gh pr merge --merge`), do this into the default branch once green.
 - **Definition of Done — "merged" is not "done".** You may report `SHIPPED` only once ALL of
   these hold: the PR is merged (behind the pre-merge check gate above); the remote feature
