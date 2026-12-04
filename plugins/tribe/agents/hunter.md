@@ -41,7 +41,7 @@ Warchief.
 
 ---
 
-## The Hunter ⇄ Warchief contract (non-negotiable)
+## The Hunter ⇄ Warchief contract
 
 - **You receive exactly one task brief** — files, the exact tests, the exact implementation, the
   commands with expected output, and a report-file path. The report-file path is a
@@ -161,7 +161,7 @@ again only if your fix rewrote beyond the findings' named locations).
 
 ---
 
-## Anti-goals (any of these means you failed)
+## Anti-goals
 
 1. **No production code without a failing test first.** If you wrote code before its test, delete
    it and start test-first. Tests-after prove nothing.

@@ -46,8 +46,8 @@ campaign's own docs — never invent or reuse a value from a previous campaign:
 | `<campaign-slug>` | The campaign's own identifier, used inside the state file. |
 
 `--home` (below) is **computed**, never one of the placeholders above: it is always
-`"$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>"` — `tribe-home.sh`
-is the only place that knows the `~/.tribe` key derivation (wall W1: this skill never re-derives
+`"$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>"` (`$runner_dir` is
+resolved in Stage B) — `tribe-home.sh` is the only place that knows the `~/.tribe` key derivation (wall W1: this skill never re-derives
 it, and never types a literal `~/.tribe/...` path).
 
 If you catch yourself writing a real repo name, a real path, or a real model name into this
@@ -98,8 +98,8 @@ value belongs in the campaign's own docs, not here.
 5. **Cross-check inherited obligations before landing.** Batch-authored specs are written blind
    to each other — a spec finished today can hand an obligation to a card whose own spec is
    authored the same day, and the receiving spec never sees it. Run
-   `plugins/tribe/scripts/check-spec-handoffs.sh <wave's spec dir> <dir of already-shipped
-   specs>` over the wave's own spec dir and the repo's existing (already-shipped) specs dir; for
+   `bash "$runner_dir/../check-spec-handoffs.sh" <wave's spec dir> <dir of already-shipped
+   specs>` (`$runner_dir` is resolved in Stage B) over the wave's own spec dir and the repo's existing (already-shipped) specs dir; for
    every candidate hit, confirm the receiving spec acknowledges it and produce/refresh a
    `handoffs.md` ledger (one row per hit, or a listed non-obligation with a reason) committed
    next to the wave's specs — see
@@ -180,7 +180,7 @@ simply be omitted rather than written as `null`/`[]` when unused:
 - Every card you write starts `"status": "staged"`, `"autoAnswerRounds": 0`, and no `dependsOn`
   unless that card genuinely must not start before another one ships.
 
-#### The runner's concurrency model (P12 / P12 follow-up)
+#### The runner's concurrency model
 
 **By default (`--max-concurrent` never passed, or passed as `1`) the runner never spawns two
 sessions concurrently — it runs exactly one card's session at a time, awaiting it to full
@@ -247,12 +247,6 @@ runner_dir="$(bash "<skill-dir>/resolve-runner.sh")" || exit 1
   guess or a bare relative path** — that is the one failure this resolver exists to make
   impossible, so re-introducing it by hand defeats the purpose.
 
-Why a script rather than a line of shell here: the expression this replaced failed *open*. On a
-machine where the skill was not installed under `~/.claude/skills`, `readlink -f` printed nothing
-and exited 1; `$(…)` swallowed the exit code, `dirname ""` returned `.`, and the whole thing
-collapsed to `./scripts/runner` — resolved against the target repo. `scripts/tests/test-fresh-machine.sh`
-holds that wall.
-
 This never touches your own working directory and never requires a `cd` — `--repo <target-repo>`
 (unchanged, below) is what points every run at its actual target; the runner sets its own `cwd`
 for every `git`/`gh` call from that flag, never from your shell's cwd. Use `$runner_dir/run.ts` as
@@ -298,8 +292,7 @@ additive and never fatal-on-first-miss: a non-zero exit on card 2 of 17 is not a
 checking cards 3-17, it is one entry to collect and keep going. Only once every card has been
 checked, relay the FULL consolidated list of violating cards (plan, matched task line, and fix
 for each) to the owner in one message and stop — do not launch a campaign that will only fail
-this same guard later, post-merge, one card at a time, after PR #185's incident (08-08 campaign,
-ruling UC-3).
+this same guard later, post-merge, one card at a time.
 
 1. **Always `--dry-run` first** — zero side effects (no lock acquired, nothing written, no
    session spawned). Sanity-check the derived next action before committing to a real run:
@@ -308,7 +301,7 @@ ruling UC-3).
    bun "$runner_dir/run.ts" \
      --repo <target-repo> \
      --model <model> \
-     --home "$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>" \
+     --home "$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>" \
      --dry-run
    ```
 
@@ -317,7 +310,7 @@ ruling UC-3).
    account-limit death it waits until the recorded reset and relaunches; on an upstream-overload
    death it backs off and relaunches; on a crash it relaunches once; and it exits ONLY when a
    human decision is needed, and no `/loop` heartbeat is needed while a watchdog is attached —
-   that 15-minute LLM tick is exactly what this replaces (issue #74, fixlist P14).
+   that 15-minute LLM tick is exactly what this replaces.
 
    Launch it **detached**, with this one-liner. The parenthesised subshell double-forks so the
    process is reparented to pid 1 and survives both this shell and the harness's tool timeout;
@@ -329,8 +322,8 @@ ruling UC-3).
    ( nohup bun "$runner_dir/run.ts" watchdog \
        --repo <target-repo> \
        --model <model> \
-       --home "$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>" \
-       </dev/null >"$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>/watchdog/launch.log" 2>&1 & )
+       --home "$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>" \
+       </dev/null >"$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>/watchdog/launch.log" 2>&1 & )
    ```
 
    Record the exact command, the start time, and the campaign home in your working notes — you
@@ -363,7 +356,7 @@ ruling UC-3).
    bun "$runner_dir/run.ts" \
      --repo <target-repo> \
      --model <model> \
-     --home "$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>"
+     --home "$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>"
    ```
 
    The harness notifies you when this bare-runner background command exits — treat that
@@ -390,7 +383,7 @@ ruling UC-3).
        --campaign <campaign-slug> \
        --model <model> \
        --watchdog-model <model> \
-       </dev/null >"$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>/supervisor/launch.log" 2>&1 & )
+       </dev/null >"$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>/supervisor/launch.log" 2>&1 & )
    ```
 
    Then arm a wake-up loop on the supervisor's OWN status file — `supervisor/status.json`, sibling
@@ -440,7 +433,7 @@ ruling UC-3).
 | --- | --- | --- |
 | `--repo` | yes | Target repo root. |
 | `--model` | yes | Executor model tier. |
-| `--home` | yes | The campaign's machine-local operational home — always computed as `"$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>"`, **never** typed literally (`tribe-home.sh` is the only place that knows the `~/.tribe` key derivation). Every operational artifact (`campaign-state.json`, `answers.md`, `escalations/`, `campaign-report.*`, `.runner.lock`, `STOP`) resolves to a fixed name under it — one campaign per home, so there is no separate flag for any of them. |
+| `--home` | yes | The campaign's machine-local operational home — always computed as `"$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>"`, **never** typed literally (`tribe-home.sh` is the only place that knows the `~/.tribe` key derivation). Every operational artifact (`campaign-state.json`, `answers.md`, `escalations/`, `campaign-report.*`, `.runner.lock`, `STOP`) resolves to a fixed name under it — one campaign per home, so there is no separate flag for any of them. |
 | `--logs-dir` | no | Session log destination. |
 | `--session-timeout` | no | Wall-clock abort per executor session. |
 | `--dry-run` | no | Derive and print the next action with zero side effects. |
@@ -501,9 +494,8 @@ On every exit notification where the report shows `pending` cards:
      ```sh
      mv "<home>/escalations/<card>.md" "<home>/escalations/<card>.md.resolved-R<n>"
      ```
-     An escalation file left in place is exactly what makes the runner's own `deriveCardPhase`
-     short-circuit any FUTURE flag-less re-trigger of this card straight back to
-     `escalation_pending` (the B14 trap, P6 fix-list) — archiving it the moment you rule is what
+     An escalation file left in place makes the runner send any FUTURE flag-less re-trigger of
+     this card straight back to `escalation_pending` — archiving it the moment you rule is what
      lets the re-trigger below skip `--include-escalated` for this card. Note the card as
      answered.
    - **Owner-only** (anything on the state file's own `ownerOnlyEscalations` list — data shapes,
@@ -513,14 +505,13 @@ On every exit notification where the report shows `pending` cards:
    - **When the campaign holds a `tribe` card:** every ruling you append carries a `ratified-as:`
      field — see 'tribe cards — Stage C and D additions'.
 
-   `answers.md` is read once, at the START of a runner invocation (`resolveRunContext`,
-   `core/loop/run-loop.ts`) — that single read serves every card the invocation touches, so a
+   `answers.md` is read once, at the START of a runner invocation — that single read serves every card the invocation touches, so a
    card spawned fresh later in the SAME `--cards` batch still sees whatever `answers.md` held
    when the batch started, not a ruling added mid-batch. And within one card's own session, a
    ruling reaches the executor ONLY on a freshly-rendered brief (a blind spawn, a digest-
    carrying spawn, or the fresh-session fallback after a failed resume) — never on a successful
-   `resume`, which sends nothing but the next turn's prompt with no Answers section at all
-   (built by `core/turn-prompts.ts`). The card you just ruled on above needs none
+   `resume`, which sends nothing but the next turn's prompt with no Answers section at all.
+   The card you just ruled on above needs none
    of this: its prior session already ended (that is what produced the escalation), so step 2's
    re-trigger below spawns it fresh against today's `answers.md` unconditionally. This matters
    only for a DIFFERENT card still mid-flight in the same batch, or for the owner editing
@@ -528,7 +519,7 @@ On every exit notification where the report shows `pending` cards:
    card's own next fresh spawn (the normal case — e.g. a phrasing clarification that is fine to
    arrive next cycle), or stop the run and re-trigger once the rule is load-bearing for
    correctness — e.g. a scope or data-shape ruling an in-flight card would otherwise ship
-   without, the same class of stakes as the B14 trap cited above.
+   without.
 2. **If you answered at least one card**, re-trigger THROUGH THE WATCHDOG, scoped to exactly the
    cards that can now progress — the ones you just answered plus every `not_reached` card from
    the report (so the rest of the sequence keeps moving, not just the answered card). Every card
@@ -542,7 +533,7 @@ On every exit notification where the report shows `pending` cards:
    ( nohup bun "$runner_dir/run.ts" watchdog \
        --repo <target-repo> \
        --model <model> \
-       --home "$(plugins/tribe/scripts/tribe-home.sh <target-repo>)/campaigns/<campaign-slug>" \
+       --home "$(bash "$runner_dir/../tribe-home.sh" <target-repo>)/campaigns/<campaign-slug>" \
        --cards <answered-card-id>,<...>,<not-reached-card-id>,<...> \
        </dev/null >>"<campaign-home>/watchdog/launch.log" 2>&1 & )
    ```

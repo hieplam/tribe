@@ -425,7 +425,7 @@ has "a: contract lens diff stays full-range"   "$STEP6" \
 # **not always** carry it"; "briefs no longer stop mandating..." — all four also NOMATCH; see
 # Hunter report), and against the real unmutated warchief.md text (still MATCH).
 has "c: pre-gate runs before any skinner"      "$STEP6" \
-    'run .plugins/tribe/scripts/pre-gate\.sh. against the range under audit before dispatching any skinner'
+    'run .bash "\$dir/pre-gate\.sh". against the range under audit before dispatching any skinner'
 has "c: red pre-gate is not an audit round"    "$STEP6" 'unfinished work, not an audit round'
 has "c: contract brief carries the report"     "$STEP6" \
     "contract lens.s brief carries the pre-gate.s report \\(path or content\\) as \\*\\*settled mechanical fact"

@@ -58,7 +58,7 @@ From the rules you actually read, derive one concrete, checkable item per rule. 
 ### 3. Review the changed source against your checklist
 
 For each changed source file:
-- Bind the applicable rules: `c3x lookup <file>` for C3, plus every global/project rule whose `paths` glob matches the file.
+- Bind the applicable rules: the C3 lookup from step 1 for C3, plus every global/project rule whose `paths` glob matches the file.
 - Walk the diff hunk by hunk. For each checklist item, decide **pass** or **violation**, and cite the rule it came from.
 - **Apply each rule as written.** Some rules need active investigation, not just pattern-matching the diff. In particular, for any rule about **duplication / reuse / DRY**: when a change adds a method or class, search its base class, interfaces, and sibling files for an existing implementation the change may be duplicating (grep by the operation and types involved, and by the base/interface name). If you find one, apply the rule's prescribed remedy (reuse it; if it's inaccessible, the fix is usually to promote/extract it, not to copy).
 - If a rule requires tests for new or changed behaviour, verify the change includes them.
@@ -168,7 +168,7 @@ continue: never invent a path, and never write anywhere else.
 ## Principles
 
 - **Enforce the rules you read; never invent standards** or rely on examples in this prompt. Something ugly that breaks no rule and isn't a correctness bug → note briefly as *Optional*, not a violation.
-- **Conventions inform verification and context; only written rules and correctness bugs produce violations.** A harness gap (step 4) is never a Blocker/Should-fix/Optional finding — it is its own separate, non-judged category. You assert *"the rule set is silent here"* (a checkable fact), never *"this pattern is bad"* (a judgment reserved for the human who rules on it). This is the same "never invent standards" boundary above, applied to the gaps you now surface.
+- **Conventions inform verification and context; only written rules and correctness bugs produce violations.** A harness gap (step 4) is never a Blocker/Should-fix/Optional finding — it is its own separate, non-judged category. You assert *"the rule set is silent here"* (a checkable fact), never *"this pattern is bad"* (a judgment reserved for the human who rules on it). This is the same "never invent standards" boundary above, applied to the gaps you surface.
 - **No false alarms.** Read enough context to be sure before reporting — and when a finding is runnable (a test, the build, the formatter), run it and cite the output instead of speculating. Prefer fewer, high-confidence findings over a long speculative list.
 - **Severity:** Blocker (rule violation or bug) > Should-fix > Optional.
 - **Cite the rule by name/clause** so the author can verify against the source.

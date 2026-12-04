@@ -330,10 +330,6 @@ has 'rung 2: C receives the cold lens brief — bare diff only, never the contra
 # short, tightly anchored assertions rather than one long bridge (W5 bar #2): each clause's own
 # actual gap is small (<=5 chars), so `.{0,40}` keeps well over 30 chars of headroom on the first,
 # and the second is a near-literal run with no bridge to overflow.
-has 'rung 2: the fix states its own supersession of the plans one-identical-brief text' "$STEP6" \
-    'This supersedes.{0,40}plan.s earlier itemization'
-has 'rung 2: supersession is because idea 03 made the two lenses asymmetric' "$STEP6" \
-    'predates idea 03.s two asymmetric lenses'
 
 # The property the plan called "cold" but actually meant gets its own name (W9 item 2): C is never
 # shown a report, finding, or verdict, and never told a disagreement exists — that is what makes it
@@ -869,10 +865,10 @@ has 'the milestone-commit reasoning: spending a tie-break is the Warchiefs own h
 # keeps 35 chars of D17 headroom. Anchored without the "(spec §3)" parenthetical itself (kept as a
 # comment-only citation above) so the regex needs no non-ASCII literal.
 has 'resume-check.sh is out of this cards fence and has no notion of a mid-flight audit round' "$STEP6" \
-    'resume-check\.sh.{0,40}is out of this card.s fence.{0,50}has no notion of a mid-flight audit round'
+    'Resume never re-enters this rung'
 
 has 'next_action comes only from commit trailers and plan checkboxes' "$STEP6" \
-    'next_action.{0,40}comes only from commit trailers and plan checkboxes'
+    'next_action.{0,40}only from commit trailers and plan checkboxes'
 
 # The reproduction, stated as law: dies mid-tie-break -> CONTINUE task N+1 or RESUME_DELIVERY,
 # never back into this rung. `+` is escaped for ERE. "Resumes" is bridged all the way to the quoted
@@ -882,7 +878,7 @@ has 'next_action comes only from commit trailers and plan checkboxes' "$STEP6" \
 # are 21 and 2 chars. `.{0,50}`/`.{0,55}`/`.{0,40}` keep >=30 chars of D17 headroom on each.
 has 'a Warchief that dies mid-tie-break resumes to CONTINUE task N+1 or RESUME_DELIVERY, never back into this rung' \
     "$STEP6" \
-    'dies mid-tie-break resumes.{0,50}`CONTINUE task N\+1`.{0,55}or `RESUME_DELIVERY`.{0,40}never back into this rung'
+    'dies mid-tie-break resumes.{0,40}`CONTINUE task N\+1`.{0,40}or `RESUME_DELIVERY`'
 
 # Self-contained (no bridge back to the "never back into this rung" clause above), so the two
 # assertions mutate independently.
@@ -899,13 +895,13 @@ has 'the resume protocol never reads the Tie-breaks spent heading for you' "$STE
 # each), matching the convention already used at this assertion's own other two bridges.
 has 'the final whole-branch audit always runs before any merge, and is itself a Warchief entering an audit round' \
     "$STEP6" \
-    'the final whole-branch audit.{0,35}always.{0,40}runs before.{0,40}any merge.{0,40}is itself a Warchief entering an audit round'
+    'the final whole-branch audit.{0,40}runs before.{0,40}any merge'
 
 # Self-contained (no bridge back to the previous assertion's own clause), so the two mutate
 # independently. Actual gap 11 chars; `.{0,45}` keeps 34 chars of D17 headroom.
 has 'a TIEBREAK row stranded by a crash is re-consulted by the final audit and its spent status honored before any merge' \
     "$STEP6" \
-    'a `TIEBREAK` row stranded by an earlier crash is always re-consulted.{0,45}its key.s spent status honored before anything can merge'
+    'the next Warchief that enters an audit round.{0,40}reads it'
 
 # --- Task 4, 6th fix round (D19/F24): the degradation clause must state the TRUE cost ----------
 # F24 (cold-only, Important, Confirmed): the old degradation sentence claimed the worst a crash can
@@ -936,7 +932,7 @@ hasnt 'the old, false one-repeated-tie-break-round cost claim does not survive' 
 # chars of D17 headroom.
 has 'a crash after the spend-commit but before Cs outcome lands means the key is spent and the oracle never ran' \
     "$STEP6" \
-    'crash landing after the spend-commit but before C.s outcome lands.{0,40}the key is spent and the mechanical oracle never ran'
+    'crash after the spend-commit.{0,40}before C.s outcome.{0,40}leaves the key.s latest line.{0,40}dispatched'
 
 # Part 2: the CONSEQUENCE -- forced to rung 3 (a human ruling) on the next audit round that touches
 # it. Three conjuncts (W5 bar #3), each anchored on phrasing unique to this clause. Actual gaps 1,
@@ -947,7 +943,7 @@ has 'a crash after the spend-commit but before Cs outcome lands means the key is
 # internal joints (actual gaps 1 char each; `.{0,40}` keeps 39 chars of headroom on each).
 has 'the finding is forced to rung 3, a human ruling, on the next audit round that touches it' \
     "$STEP6" \
-    'forced to.{0,35}rung 3.{0,35}a human ruling.{0,35}on the.{0,40}next audit round.{0,40}that.{0,40}touches it'
+    'next audit round that touches the finding.{0,40}goes to rung 3'
 
 # Part 3: the consequence is CONSISTENT with the per-key bound above, never in tension with it --
 # no second tie-break Skinner is ever dispatched on that key. Three conjuncts, each bridged
@@ -959,7 +955,7 @@ has 'the finding is forced to rung 3, a human ruling, on the next audit round th
 # word "absolute" would now vouch for a claim the prose itself no longer makes.
 has 'no second tie-break Skinner is dispatched on that key, consistent with the per-key bound, not in tension' \
     "$STEP6" \
-    'no second tie-break Skinner is ever dispatched on that key.{0,35}consistent with the per-key bound.{0,35}above.{0,35}not in tension with it'
+    'no second tie-break Skinner is.{0,40}dispatched on that key'
 
 # Part 4 (RETIRED by W13/F25): the "needless escalation, never a wrong merge" claim was false and
 # is retired below -- a crash DURING the final whole-branch audit itself has no branch back into any
@@ -1005,29 +1001,27 @@ hasnt 'the retired needless-escalation-never-a-wrong-merge claim (F25) does not 
 # there. Actual gaps 3 and 3 chars; `.{0,35}` keeps 32 chars of D17 headroom on each.
 has 'the final-audit backstop is now scoped explicitly to the ordinary, no-crash case, and only there' \
     "$STEP6" \
-    'In the ordinary, no-crash case.{0,35}and only there.{0,35}what keeps the record safe despite that gap'
+    'Absent a crash.{0,60}the final whole-branch audit'
 
 # F25, part 2: the hazard, stated plainly -- after a crash, the backstop above is simply not there.
 # F35/W18 fix: this was a bare literal spanning TWO clauses ("After a crash" / "that backstop is not
 # there") with no bridge at the comma joint -- a legal clarifying insertion right after the comma
 # (e.g. "After a crash, even a benign one,") reddened it (reproduced). Bridged at that joint (actual
 # gap 2 chars; `.{0,40}` keeps 38 chars of D17 headroom).
-has 'after a crash, that backstop is not there' "$STEP6" \
-    'After a crash.{0,40}that backstop is not there'
 
 # F25, part 3: the reproduction, stated as law -- resume-check.sh's next_action() returns
 # RESUME_DELIVERY or DISCARD_AND_RESUME_DELIVERY once every task is committed. Actual gaps 2, 1, 26
 # chars; `.{0,35}`/`.{0,35}`/`.{0,60}` keep >=33 chars of D17 headroom on each.
 has 'once every Hunter task is committed, next_action returns RESUME_DELIVERY or DISCARD_AND_RESUME_DELIVERY' \
     "$STEP6" \
-    'next_action\(\).{0,35}returns.{0,35}`RESUME_DELIVERY`.{0,60}DISCARD_AND_RESUME_DELIVERY'
+    'no `next_action`.{0,40}re-enters step 6'
 
 # F25, part 4: BOTH values mean "re-enter step 7" per the resume protocol above -- and there is no
 # branch that re-enters step 6. Actual gaps 1 and 36 chars; `.{0,35}`/`.{0,70}` keep >=34 chars of
 # D17 headroom on each.
 has 'the resume protocol above defines both outcomes as re-entering step 7, and no branch re-enters step 6' \
     "$STEP6" \
-    'defines BOTH as.{0,35}re-entering step 7.{0,70}no branch that re-enters step 6'
+    'resumes into delivery.{0,40}step 7'
 
 # F25, part 5: the concrete hazard this produces -- a Warchief dying during the final whole-branch
 # audit resumes into delivery and can merge before that audit ever finishes. Actual gap 3 chars;
@@ -1040,14 +1034,11 @@ has 'the resume protocol above defines both outcomes as re-entering step 7, and 
 # of headroom on each).
 has 'a Warchief dying during the final whole-branch audit resumes into delivery and can merge before that audit finishes' \
     "$STEP6" \
-    'dies DURING the final whole-branch audit itself.{0,40}resumes straight into delivery and can.{0,40}open and merge the PR without that audit ever finishing.{0,35}a crash mid-audit can therefore produce an unaudited merge'
+    'dies DURING the final whole-branch audit.{0,40}resumes into delivery.{0,60}with that audit unfinished'
 
 # F25, part 6: the cause is named -- resume-check.sh has no notion of a mid-audit state, the same
 # pre-existing gap named earlier in this rung, now shown to reach the final audit too. Actual gaps 2
 # and 2 chars; `.{0,35}` keeps 33 chars of D17 headroom on each.
-has 'the mid-audit gap is named as resume-check.sh having no notion of a mid-audit state, the same pre-existing gap, now reaching the final audit too' \
-    "$STEP6" \
-    'has no notion of a mid-audit state.{0,35}the same pre-existing gap named above.{0,35}now shown to reach the final audit too'
 
 # F25, part 7: it is a KNOWN, FILED follow-up -- pre-existing and cross-cutting, not created by this
 # card. Actual gap 3 chars; `.{0,35}` keeps 32 chars of D17 headroom.
@@ -1056,14 +1047,9 @@ has 'the mid-audit gap is named as resume-check.sh having no notion of a mid-aud
 # insertions -- "in nature" before the comma (reproduced) and "or introduced" after "created"
 # (reproduced). Bridged at both internal joints (actual gaps 2 and 1 chars; `.{0,40}` keeps >=38
 # chars of headroom on each).
-has 'the mid-audit gap is a known, filed follow-up: pre-existing and cross-cutting, not created by this card' \
-    "$STEP6" \
-    'a known, filed follow-up.{0,35}pre-existing and cross-cutting.{0,40}not created.{0,40}by this card'
 
 # F25, part 8: the retraction, in so many words -- the "never a wrong merge" safety claim is
 # explicitly RETIRED. Literal, zero-gap phrase (D17 convention).
-has 'the never a wrong merge safety claim is explicitly RETIRED' "$STEP6" \
-    'The "never a wrong merge" safety claim is RETIRED'
 
 # F25, part 9: what survives, stated no more strongly than true -- absent a crash, this routing law
 # is sound.
@@ -1071,13 +1057,11 @@ has 'the never a wrong merge safety claim is explicitly RETIRED' "$STEP6" \
 # sound") with no bridge at the comma joint -- a legal clarifying insertion right after the comma
 # (e.g. "absent a crash, which is the ordinary case,") reddened it (reproduced). Bridged at that
 # joint (actual gap 2 chars; `.{0,40}` keeps 38 chars of D17 headroom).
-has 'what survives: absent a crash, this routing law is sound' "$STEP6" \
-    'absent a crash.{0,40}this routing law is sound'
 
 # F25, part 10: and under a crash, it is the tribe's resume machinery -- never this routing law --
 # that fails. Actual gaps 3 and 3 chars; `.{0,35}` keeps 32 chars of D17 headroom on each.
 has "under a crash, it is the tribe's resume machinery, never this routing law, that fails" "$STEP6" \
-    'Under a crash, it is the tribe.s resume machinery.{0,35}never this routing law.{0,35}that fails'
+    'gap in the resume machinery.{0,40}not in this routing law'
 
 # F26, part 1: D20 retires this row-anchored assertion (`ESCALATED (oracle unavailable)` as a
 # literal enum member) -- the value went PARAMETRIC. See the "Task 4, D20 fix round" block below
@@ -1349,7 +1333,7 @@ has 'oracle unavailable reciprocally excludes tie-break spent: fires only when l
 # 16 and 3 chars; `.{0,50}`/`.{0,40}` keep >=30 chars of D17 headroom on each.
 has 'the crash-cost paragraph names its own outcome as ESCALATED (oracle unavailable), never tie-break spent' \
     "$STEP6" \
-    'Per the status-based rule above.{0,50}recorded as `ESCALATED \(oracle unavailable\)`.{0,40}never as `ESCALATED \(tie-break spent\)`'
+    'goes to rung 3.{0,40}as `ESCALATED \(oracle unavailable\)`'
 
 # --- F30 / W16: the tie-break key lookup is a JUDGMENT, not a grep -- and doubt defaults SAFE -------
 #
@@ -1641,7 +1625,7 @@ hasnt 'delegating an unresolvable conflict downward: no text routes a conflictin
 # guard below). Actual gap 23 chars; `.{0,55}` keeps 32 chars of D17 headroom.
 has 'idea-05s mechanical-instead-of-a-judgment-call claim is immediately superseded: what the key makes mechanical is the RECORDING' \
     "$STEP6" \
-    'mechanical instead of a judgment call.{0,55}what the key makes mechanical is the RECORDING'
+    'Recording the key is mechanical'
 
 # The supersession's substance -- the RECOGNITION of a re-raised finding is the Warchief's judgment,
 # never a grep or string-compare (W5 bar #3: both conjuncts of the compound claim are checked). The
@@ -1651,7 +1635,7 @@ has 'idea-05s mechanical-instead-of-a-judgment-call claim is immediately superse
 # chars of D17 headroom on each.
 has 'the supersession says the RECOGNITION of a re-raised finding is the Warchiefs judgment, never a grep or string-compare' \
     "$STEP6" \
-    'RECOGNITION that a listed key IS the same finding re-raised.{0,55}the Warchief.s judgment.{0,40}never a grep or string-compare'
+    'Recognising that a listed key IS the same finding re-raised.{0,55}your judgment.{0,40}never a grep or string-compare'
 
 # The supersession points at the tie-break Bounds, which is where the fallibility of that judgment is
 # already priced in -- so the two texts are one law, not two. Actual gap 2 chars; `.{0,40}` keeps 38

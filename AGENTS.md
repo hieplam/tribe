@@ -10,5 +10,5 @@ Always check README file or docs on each sub foler or each plugins to get contex
 When change content, always update docs to keep that updated
 
 # How to install skills
-This is private repo, there is a install.sh script in the root repo that help to install the skills. When add new skills, agents or scripts, must update the script to make it fully install.
+`install.sh` at the repo root installs the plugins. When you add a skill, an agent or a script, update `install.sh` so that a fresh install is complete.
 
